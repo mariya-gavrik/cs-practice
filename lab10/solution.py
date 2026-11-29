@@ -22,3 +22,23 @@ def matrix_multiply(left: list[list[float]], right: list[list[float]]) -> list[l
     B = np.array(right)
     return (A @ B).tolist()
 
+def transpose_matrix(matrix: list[list[float]]) -> list[list[float]]:
+    arr = np.array(matrix)
+    return arr.T.tolist()
+
+def solve_system(matrix: list[list[float]], vector: list[float]) -> list[float]:
+    A = np.array(matrix)
+    b = np.array(vector)
+    x = np.linalg.solve(A, b)
+    return np.round(x, 6).tolist()
+
+def tensor_channel_mean(tensor: list) -> list:
+    arr = np.array(tensor)
+    return np.mean(arr, axis=-1).tolist()
+
+def point_distance(first: list[float], second: list[float]) -> float:
+    p1 = np.array(first)
+    p2 = np.array(second)
+    distance = np.linalg.norm(p1 - p2)
+    return float(np.round(distance, 6))
+
