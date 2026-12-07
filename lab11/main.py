@@ -47,3 +47,39 @@ plt.ylabel("Число студентов")
 plt.grid(axis='y')
 plt.savefig(charts / "03_travel_time.png")
 plt.close()
+
+#4
+study_hours = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6]
+test_score = [42, 47, 51, 56, 58, 64, 67, 71, 74, 81]
+plt.figure(figsize=(8, 5))
+
+plt.scatter(study_hours, test_score, s=70, alpha=0.7, color='coral')
+plt.title("Подготовка и результат теста")
+plt.xlabel("Подготовка, часы")
+plt.ylabel("Баллы")
+plt.savefig(charts / "04_study_score.png")
+plt.close()
+
+#5
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+
+axes[0].plot(days, visitors, marker='o', linestyle='-', color='b')
+axes[0].set_title("Посещения библиотеки за неделю")
+axes[0].set_xlabel("День недели")
+axes[0].set_ylabel("Посетители, чел.")
+axes[0].grid(True)
+
+bars2 = axes[1].bar(courses, students, color='skyblue')
+axes[1].bar_label(bars2)
+axes[1].set_title("Запись на факультативы")
+axes[1].set_xlabel("Факультатив")
+axes[1].set_ylabel("Студенты, чел.")
+axes[1].set_ylim(0, 40)
+
+fig.suptitle("Данные студенческого кампуса")
+
+fig.tight_layout()
+fig.savefig(charts / "05_two_panels.png")
+plt.close(fig)
+
+print("Отправлено")
